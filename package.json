@@ -1,0 +1,46 @@
+{
+  "name": "novelist",
+  "version": "2.0.0",
+  "description": "Local-first writing atelier for web novel authors — chapters, autocorrection, character designer, relationship map, timeline",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "dist:installer": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "local.novelist.atelier",
+    "productName": "Novelist",
+    "files": [
+      "index.html",
+      "styles.css",
+      "dict.js",
+      "core.js",
+      "proof.js",
+      "editor.js",
+      "character.js",
+      "views.js",
+      "app.js",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "perMachine": false
+    }
+  },
+  "allowScripts": {
+    "electron@37.10.3": true,
+    "electron-winstaller@5.4.0": true
+  }
+}
